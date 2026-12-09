@@ -1477,7 +1477,7 @@ function resultLine() {
   if (o.winner === 0) return '🤝 비겼어요 · ' + REASON[o.reason];
   const w = o.winner;
   let s = (G.mode === 'ai' ? (w === G.human ? '🏆 내가 이겼어요' : '🤖 컴퓨터가 이겼어요') : '🏆 ' + colName(w) + ' 승') + ' · ' + REASON[o.reason];
-  if (o.line) s += ' (' + cname(o.line[0], G.n) + '–' + cname(o.line[o.line.length - 1], G.n) + ')';
+  if (o.line) s += ' (' + cname(o.line[0], G.n) + '⁠–⁠' + cname(o.line[o.line.length - 1], G.n) + ')';   /* 단어 이음표 — 좁은 화면에서 「(E13–」·「I9)」로 갈리지 않게 */
   return s;
 }
 function renderStrips() {
@@ -1646,8 +1646,8 @@ function endGame(o) {
 }
 function fmtDur(ms) {
   const s = Math.max(1, Math.round(ms / 1000)), m = Math.floor(s / 60);
-  if (m >= 60) return Math.floor(m / 60) + '시간 ' + (m % 60) + '분';
-  return m ? m + '분 ' + (s % 60) + '초' : s + '초';
+  if (m >= 60) return Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + (m % 60) + '분' : '');
+  return m ? m + '분' + (s % 60 ? ' ' + (s % 60) + '초' : '') : s + '초';   /* 딱 떨어지면 「3분」(「3분 0초」 아님) */
 }
 function showDone() {
   if (!G.over) return;
