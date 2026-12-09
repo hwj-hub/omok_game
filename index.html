@@ -1067,10 +1067,10 @@ const AD = {
      이 도구는 그중 휴대폰에서도 들어가는 320×50 · 300×250 만 쓴다 */
   units: {
     /* 승인 매체 NK2 「hwj-hub.github.io」 아래 omok_game_* 단위로 발급받아 바꿔 넣는다 */
-    top:     { id: 'DAN-XXXXXXXXXXXXXXXX', w: 320, h: 50 },   /* 맨 위 · 모바일과 PC 크기가 같아 하나로 겸한다 */
-    side_pc: { id: 'DAN-XXXXXXXXXXXXXXXX', w: 320, h: 50 },   /* PC 옆 칸 맨 위(수순 위) */
-    done:    { id: 'DAN-XXXXXXXXXXXXXXXX', w: 300, h: 250 },  /* 대국 결과 카드 */
-    anchor:  { id: 'DAN-XXXXXXXXXXXXXXXX', w: 320, h: 50 }    /* 모바일 하단 오버형 */
+    top:     { id: 'DAN-Fdj0MUrB3GXxPNY5', w: 320, h: 50 },   /* 맨 위 · 모바일과 PC 크기가 같아 하나로 겸한다 */
+    side_pc: { id: 'DAN-mtzS6TZOabSfVpHb', w: 320, h: 50 },   /* PC 옆 칸 맨 위(수순 위) */
+    done:    { id: 'DAN-2q07VXaJvQL0VqkY', w: 300, h: 250 },  /* 대국 결과 카드 */
+    anchor:  { id: 'DAN-VAmImjdNN2Rkhsy6', w: 320, h: 50 }    /* 모바일 하단 오버형 */
   },
   iframeOk: true,   /* iframe 안에서도 띄운다(다른 도구들과 같게). 끄려면 false */
   popup: true,      /* 결과 카드 */
@@ -1461,8 +1461,10 @@ function renderStatus() {
   if (G.hintText) { setStat(G.hintText); return; }
   if (G.warn) {
     const ps = G.warn.p.slice(0, 3).map(p => '<b>' + cname(p, n) + '</b>').join('·');
-    if (G.warn.k === 'five') setStat('⚠ ' + colName(3 - c) + '이 넷을 만들었어요 — ' + ps + (G.warn.p.length > 1 ? ' 두 곳이라 한 곳만 막을 수 있어요' : '을 막지 않으면 져요'), 'chk');
-    else setStat('⚠ ' + colName(3 - c) + '의 열린 셋 — ' + ps + ' 가운데 한 곳을 막아 보세요', 'chk');
+    /* 막을 자리가 하나면 「E6을 / J2를」 — 받침 따라 조사(숫자로 끝남) */
+    const one = G.warn.p.length === 1 ? (hasJong(cname(G.warn.p[0], n)) ? '을' : '를') : '';
+    if (G.warn.k === 'five') setStat('⚠ ' + colName(3 - c) + '이 넷을 만들었어요 — ' + ps + (one ? one + ' 막지 않으면 져요' : ' 두 곳이라 한 곳만 막을 수 있어요'), 'chk');
+    else setStat('⚠ ' + colName(3 - c) + '의 열린 셋 — ' + ps + (one ? one + ' 막아 보세요' : ' 가운데 한 곳을 막아 보세요'), 'chk');
     return;
   }
   let s = st + ' 차례' + (G.mode === 'ai' && c === G.human ? ' — 놓을 자리를 누르세요' : '');
