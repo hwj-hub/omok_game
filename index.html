@@ -1312,12 +1312,12 @@ function drawBoard(cv, o) {
     const xi = x0 + i, yi = y0 + i;
     if (xi < n) {
       ctx.lineWidth = xi === 0 || xi === n - 1 ? lw * 2 : lw;
-      const t = y0 === 0 ? Y(0) : Y(y0) - cell * 0.5, b = y0 + w >= n ? Y(n - 1) : Y(y0 + w - 1) + cell * 0.5;
+      const t = y0 === 0 ? Y(0) : Y(y0) - cell * 0.5, b = y0 + w >= n ? Y(n - 1) : Y(y0 + w - 1) + cell * 0.3;   /* 아래·왼쪽은 좌표 글자와 안 겹치게 조금만 */
       ctx.beginPath(); ctx.moveTo(X(xi), t); ctx.lineTo(X(xi), b); ctx.stroke();
     }
     if (yi < n) {
       ctx.lineWidth = yi === 0 || yi === n - 1 ? lw * 2 : lw;
-      const l = x0 === 0 ? X(0) : X(x0) - cell * 0.5, r = x0 + w >= n ? X(n - 1) : X(x0 + w - 1) + cell * 0.5;
+      const l = x0 === 0 ? X(0) : X(x0) - cell * 0.3, r = x0 + w >= n ? X(n - 1) : X(x0 + w - 1) + cell * 0.5;
       ctx.beginPath(); ctx.moveTo(l, Y(yi)); ctx.lineTo(r, Y(yi)); ctx.stroke();
     }
   }
@@ -1334,7 +1334,7 @@ function drawBoard(cv, o) {
   ctx.font = '700 ' + Math.max(8, cell * 0.36).toFixed(1) + 'px Arial,sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (let i = 0; i < w; i++) {
-    if (y0 + i < n) ctx.fillText(String(n - (y0 + i)), off * 0.42, Y(y0 + i));
+    if (y0 + i < n) ctx.fillText(String(n - (y0 + i)), off * (x0 ? 0.36 : 0.42), Y(y0 + i));
     if (x0 + i < n) ctx.fillText(LETTERS[x0 + i], X(x0 + i), W - off * 0.4);
   }
   const vis = p => { const x = p % n, y = (p - x) / n; return x >= x0 && y >= y0 && x < x0 + w && y < y0 + w; };
